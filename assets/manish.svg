@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="374" viewBox="0 0 1200 374" role="img" aria-labelledby="title">
-<title id="title">Manish Kumar — Design and development</title>
+<title id="title">Manish Kumar — Full-Stack Developer · React Developer · TypeScript Developer · Frontend Developer</title>
 <defs>
   <radialGradient id="sky" cx="85%" cy="45%" r="66%">
     <stop stop-color="#242544"/><stop offset="1" stop-color="#0c0d15"/>
@@ -13,6 +13,42 @@
     @media (prefers-reduced-motion:no-preference) {
       #spin {transform-origin: 946px 188px; animation: turn 38s linear infinite}
       @keyframes turn {to {transform:rotate(360deg)}}
+    }
+    .role {opacity:0}
+    #role0 {opacity:1}
+    @media (prefers-reduced-motion:no-preference) {
+      .role, #role0 {opacity:0; animation:show 16s step-end infinite}
+      .caret {animation:blink .9s step-end infinite}
+      @keyframes blink {50% {opacity:0}}
+      @keyframes show {0% {opacity:1} 25%,100% {opacity:0}}
+      #role0 {animation-delay:0s}
+      #mask0, #cursor0 {animation:type0 16s 0s infinite}
+      @keyframes type0 {
+        0% {transform:translateX(0); animation-timing-function:steps(20,end)}
+        9%,19% {transform:translateX(380px); animation-timing-function:steps(20,end)}
+        24%,100% {transform:translateX(0)}
+      }
+      #role1 {animation-delay:4s}
+      #mask1, #cursor1 {animation:type1 16s 4s infinite}
+      @keyframes type1 {
+        0% {transform:translateX(0); animation-timing-function:steps(15,end)}
+        9%,19% {transform:translateX(285px); animation-timing-function:steps(15,end)}
+        24%,100% {transform:translateX(0)}
+      }
+      #role2 {animation-delay:8s}
+      #mask2, #cursor2 {animation:type2 16s 8s infinite}
+      @keyframes type2 {
+        0% {transform:translateX(0); animation-timing-function:steps(20,end)}
+        9%,19% {transform:translateX(380px); animation-timing-function:steps(20,end)}
+        24%,100% {transform:translateX(0)}
+      }
+      #role3 {animation-delay:12s}
+      #mask3, #cursor3 {animation:type3 16s 12s infinite}
+      @keyframes type3 {
+        0% {transform:translateX(0); animation-timing-function:steps(18,end)}
+        9%,19% {transform:translateX(342px); animation-timing-function:steps(18,end)}
+        24%,100% {transform:translateX(0)}
+      }
     }
   </style>
 </defs>
@@ -64,5 +100,27 @@
 <path d="M60 85V55L74 73L88 55V85 M100 51V85 M120 52L103 68L121 84" fill="none" stroke="#ddff74" stroke-width="6"/>
 <text x="146" y="75" class="meta" fill="#c6c5db">@iiammanish69</text>
 <text x="53" y="213" font-family="Arial, sans-serif" font-size="89" textLength="576" lengthAdjust="spacingAndGlyphs" font-weight="700" letter-spacing="-5" fill="#f7f6ff">Manish Kumar<tspan fill="#ddff74">.</tspan></text>
-<text x="60" y="304" class="meta" fill="#ddff74">DESIGN <tspan fill="#8d89bd"> / </tspan> DEVELOPMENT <tspan fill="#8d89bd"> / </tspan> WEB APPS</text>
+<path d="M62 275l12 12-12 12" stroke="#b8aeff" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(92 0)" font-family="'Courier New',monospace" font-size="31" font-weight="bold" fill="#ddff74">
+  <g class="role" id="role0">
+    <clipPath id="reveal0"><rect id="mask0" x="-480" y="258" width="480" height="60" transform="translate(380 0)"/></clipPath>
+    <text x="0" y="297" textLength="380" lengthAdjust="spacingAndGlyphs" clip-path="url(#reveal0)">Full-Stack Developer</text>
+    <g id="cursor0" transform="translate(380 0)"><rect class="caret" x="2" y="272" width="3" height="31" fill="#b8aeff"/></g>
+  </g>
+  <g class="role" id="role1">
+    <clipPath id="reveal1"><rect id="mask1" x="-480" y="258" width="480" height="60" transform="translate(285 0)"/></clipPath>
+    <text x="0" y="297" textLength="285" lengthAdjust="spacingAndGlyphs" clip-path="url(#reveal1)">React Developer</text>
+    <g id="cursor1" transform="translate(285 0)"><rect class="caret" x="2" y="272" width="3" height="31" fill="#b8aeff"/></g>
+  </g>
+  <g class="role" id="role2">
+    <clipPath id="reveal2"><rect id="mask2" x="-480" y="258" width="480" height="60" transform="translate(380 0)"/></clipPath>
+    <text x="0" y="297" textLength="380" lengthAdjust="spacingAndGlyphs" clip-path="url(#reveal2)">TypeScript Developer</text>
+    <g id="cursor2" transform="translate(380 0)"><rect class="caret" x="2" y="272" width="3" height="31" fill="#b8aeff"/></g>
+  </g>
+  <g class="role" id="role3">
+    <clipPath id="reveal3"><rect id="mask3" x="-480" y="258" width="480" height="60" transform="translate(342 0)"/></clipPath>
+    <text x="0" y="297" textLength="342" lengthAdjust="spacingAndGlyphs" clip-path="url(#reveal3)">Frontend Developer</text>
+    <g id="cursor3" transform="translate(342 0)"><rect class="caret" x="2" y="272" width="3" height="31" fill="#b8aeff"/></g>
+  </g>
+</g>
 </svg>
