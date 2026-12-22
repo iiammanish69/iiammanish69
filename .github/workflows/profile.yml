@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/activity.mjs']
+    paths: ['scripts/activity.mjs', '.github/workflows/profile.yml']
 permissions:
   contents: write
 concurrency: profile-refresh
@@ -15,6 +15,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - name: Render activity from public GitHub data
         env:
           GH_TOKEN: ${{ github.token }}
@@ -26,4 +29,9 @@ jobs:
           git add assets/activity.svg
           git diff --cached --quiet && exit 0
           git commit -m "Refresh public activity"
-          git push
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
