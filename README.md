@@ -27,4 +27,4 @@ Between badminton games, nobody wants to fill out a form. I built [RALLY](https:
 
 ### GitHub activity
 
-<img src="assets/activity.svg?v=2" width="100%" alt="Past year of GitHub contributions with an animated snake, current and best streaks, and top public project languages">
+<img src="https://raw.githubusercontent.com/iiammanish69/iiammanish69/refs/heads/main/assets/activity.svg" width="100%" alt="Past year of GitHub contributions with an animated snake, current and best streaks, and top public project languages">
