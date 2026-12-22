@@ -3,6 +3,7 @@ import {execFileSync} from 'node:child_process'
 
 const query = `query {
   user(login:"iiammanish69") {
+    followers { totalCount }
     contributionsCollection {
       totalCommitContributions
       contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
@@ -112,3 +113,18 @@ const labels=shown.map(([name,n],i)=>{
 card('languages','Most used languages',labels.join(', '),
   '<clipPath id="bar"><rect x="22" y="58" width="368" height="14" rx="7"/></clipPath><g clip-path="url(#bar)">'+bar+'</g>'+legend+
   '<text x="22" y="203" font-size="13" fill="#acaac5">By code size · public projects only</text>')
+
+const followers = result.data.user.followers.totalCount
+if (!Number.isSafeInteger(followers) || followers < 0) throw Error('Missing follower count')
+const count = followers.toLocaleString('en-US')
+const width = 144 + count.length*9
+writeFileSync('assets/followers.svg',`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="28" viewBox="0 0 ${width} 28" role="img">
+<title>GitHub followers: ${count}</title>
+<rect width="118" height="28" fill="#10111e"/>
+<rect x="118" width="${width-118}" height="28" fill="#ddff74"/>
+<g fill="none" stroke="#ddff74" stroke-width="1.6" stroke-linecap="round">
+<circle cx="15" cy="11" r="3.1"/><path d="M9 20a6 5 0 0 1 12 0M21 8a3 3 0 0 1 0 6M23 16q3 1 3 4"/></g>
+<g font-family="Verdana,Arial,sans-serif" font-weight="bold" text-anchor="middle">
+<text x="72" y="18" font-size="10" fill="#f7f6ff" letter-spacing="1.3">FOLLOWERS</text>
+<text x="${118+(width-118)/2}" y="18.5" font-size="13" fill="#10111e">${count}</text>
+</g></svg>\n`)
