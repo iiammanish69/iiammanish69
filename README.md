@@ -1,4 +1,4 @@
-<img src="assets/manish.svg" width="100%" alt="Manish Kumar • Design and development • Web apps">
+<img src="https://raw.githubusercontent.com/iiammanish69/iiammanish69/refs/heads/main/assets/manish.svg" width="100%" alt="Manish Kumar • Full-Stack Developer • React Developer • TypeScript Developer • Frontend Developer">
 
 <img src="assets/languages-strip.svg" width="100%" alt="TypeScript, React, JavaScript, HTML5, CSS, Tailwind CSS, Node.js, PostgreSQL, Supabase, Vite, Git and GitHub">
 
