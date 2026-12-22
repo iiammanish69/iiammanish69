@@ -30,6 +30,10 @@ Between badminton games, nobody wants to fill out a form. I built [RALLY](https:
 
 <img src="assets/stack/vite.svg" height="40" alt="Vite"> <img src="assets/stack/nodedotjs.svg" height="40" alt="Node.js"> <img src="assets/stack/playwright.svg" height="40" alt="Playwright">
 
-### GitHub activity
+## GitHub activity
+
+<img src="https://raw.githubusercontent.com/iiammanish69/iiammanish69/refs/heads/main/assets/stats.svg" width="412" alt="GitHub stats including commits and active days over the past year, public repositories and stars"> <img src="https://raw.githubusercontent.com/iiammanish69/iiammanish69/refs/heads/main/assets/languages.svg" width="412" alt="Most used languages by bytes across original public projects, excluding this profile">
+
+<sub>Language percentages reflect code size across my public projects. Forks and this profile are excluded.</sub>
 
 <img src="https://raw.githubusercontent.com/iiammanish69/iiammanish69/refs/heads/main/assets/activity.svg" width="100%" alt="Past year of GitHub contributions with an animated snake, current and best streaks, and top public project languages">
