@@ -4,10 +4,12 @@ import {execFileSync} from 'node:child_process'
 const query = `query {
   user(login:"iiammanish69") {
     contributionsCollection {
+      totalCommitContributions
       contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
     }
     repositories(first:100,privacy:PUBLIC,isFork:false,ownerAffiliations:[OWNER],orderBy:{field:PUSHED_AT,direction:DESC}) {
-      nodes { name languages(first:10,orderBy:{field:SIZE,direction:DESC}) { edges { size node { name } } } }
+      pageInfo { hasNextPage }
+      nodes { name stargazerCount languages(first:100,orderBy:{field:SIZE,direction:DESC}) { totalSize edges { size node { name } } } }
     }
   }
 }`
@@ -16,9 +18,12 @@ const {contributionsCollection, repositories} = result.data.user
 const {weeks,totalContributions} = contributionsCollection.contributionCalendar
 const days = weeks.flatMap(w=>w.contributionDays)
 if (days.length < 360) throw Error('Incomplete calendar')
+if(repositories.pageInfo.hasNextPage) throw Error("More than 100 public repositories")
+let totalBytes=0
 const sizes = new Map()
 for(const repo of repositories.nodes) {
   if(repo.name==='iiammanish69') continue
+  totalBytes+=repo.languages.totalSize
   for(const {node,size} of repo.languages.edges)
     sizes.set(node.name,(sizes.get(node.name)||0)+size)
 }
@@ -58,3 +63,52 @@ ${tiles.join('')}
 <text x="1146" y="309" text-anchor="end">${langs}</text>
 </g></svg>`
 writeFileSync('assets/activity.svg',svg+'\n')
+
+// Keep aggregate metrics and the contribution calendar on the same snapshot.
+const esc = str => String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const card = (name,title,detail,body) => {
+  const markup = `<svg xmlns="http://www.w3.org/2000/svg" width="412" height="224" viewBox="0 0 412 224" role="img">
+<title>${esc(title+' — '+detail)}</title>
+<rect width="412" height="224" rx="14" fill="#0c0d15"/>
+<g font-family="Arial, sans-serif" fill="#f7f6ff">
+<text x="22" y="36" font-size="20" font-weight="700">${title}</text>
+<path fill="#ddff74" d="M380 16Q381 26 391 27Q381 28 380 38Q379 28 369 27Q379 26 380 16"/>
+${body}
+</g></svg>`
+  writeFileSync('assets/'+name+'.svg',markup+'\n')
+}
+const metrics = [
+  ['Commits · past year',contributionsCollection.totalCommitContributions],
+  ['Active days · past year',days.filter(d=>d.contributionCount>0).length],
+  ['Public repositories',repositories.nodes.length],
+  ['Stars earned',repositories.nodes.reduce((sum,r)=>sum+r.stargazerCount,0)]
+]
+card('stats','GitHub stats',metrics.map(([k,v])=>k+' '+v).join(', '),
+  '<path stroke="#2a293d" d="M22 54H390 M22 132H390 M206 67V198"/>'+
+  metrics.map(([k,v],i)=>`<g transform="translate(${i%2?227:22} ${i<2?94:172})">
+    <text fill="${i<2?'#ddff74':'#b8aeff'}" font-size="32" font-weight="bold">${v.toLocaleString('en-US')}</text>
+    <text y="22" fill="#d4d3e6" font-size="14">${k}</text></g>`).join(''))
+const entries=[...sizes].sort((a,b)=>b[1]-a[1])
+const shown=entries.slice(0,6)
+const sum=()=>shown.reduce((s,[,n])=>s+n,0)
+if(sum()<totalBytes){
+  if(shown.length===6) shown.pop()
+  shown.push(['Other',totalBytes-sum()])
+}
+if(!totalBytes || sum()!==totalBytes) throw Error('Invalid language totals')
+const colors=['#b8aeff','#ddff74','#59d6fa','#ff90bd','#ffbd71','#999fbf']
+let offset=0,bar='',legend=''
+const labels=shown.map(([name,n],i)=>{
+  const ratio=n/totalBytes, w=368*ratio, color=colors[i]
+  bar+=`<rect x="${22+offset}" y="58" width="${w}" height="14" fill="${color}"/>`
+  offset+=w
+  const pct=ratio<0.0001?'&lt;0.01%':(ratio*100).toFixed(2)+'%'
+  legend+=`<g transform="translate(${i%2?218:22} ${106+Math.floor(i/2)*32})" font-size="14">
+    <circle cx="5" cy="-5" r="5" fill="${color}"/>
+    <text x="17" ${name.length>12?'textLength="94" lengthAdjust="spacingAndGlyphs"':''}>${esc(name)}</text>
+    <text x="172" text-anchor="end" fill="#d4d3e6">${pct}</text></g>`
+  return name+' '+pct.replace('&lt;','<')
+})
+card('languages','Most used languages',labels.join(', '),
+  '<clipPath id="bar"><rect x="22" y="58" width="368" height="14" rx="7"/></clipPath><g clip-path="url(#bar)">'+bar+'</g>'+legend+
+  '<text x="22" y="203" font-size="13" fill="#acaac5">By code size · public projects only</text>')
