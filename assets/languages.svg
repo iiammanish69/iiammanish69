@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="224" viewBox="0 0 412 224" role="img">
+<title>Most used languages — TypeScript 67.35%, JavaScript 14.18%, PLpgSQL 12.35%, CSS 5.94%, HTML 0.19%</title>
+<rect width="412" height="224" rx="14" fill="#0c0d15"/>
+<g font-family="Arial, sans-serif" fill="#f7f6ff">
+<text x="22" y="36" font-size="20" font-weight="700">Most used languages</text>
+<path fill="#ddff74" d="M380 16Q381 26 391 27Q381 28 380 38Q379 28 369 27Q379 26 380 16"/>
+<clipPath id="bar"><rect x="22" y="58" width="368" height="14" rx="7"/></clipPath><g clip-path="url(#bar)"><rect x="22" y="58" width="247.83425045051874" height="14" fill="#b8aeff"/><rect x="269.83425045051877" y="58" width="52.16802367850706" height="14" fill="#ddff74"/><rect x="322.0022741290258" y="58" width="45.44255584537301" height="14" fill="#59d6fa"/><rect x="367.44482997439883" y="58" width="21.864110453757654" height="14" fill="#ff90bd"/><rect x="389.30894042815646" y="58" width="0.6910595718435262" height="14" fill="#ffbd71"/></g><g transform="translate(22 106)" font-size="14">
+    <circle cx="5" cy="-5" r="5" fill="#b8aeff"/>
+    <text x="17" >TypeScript</text>
+    <text x="172" text-anchor="end" fill="#d4d3e6">67.35%</text></g><g transform="translate(218 106)" font-size="14">
+    <circle cx="5" cy="-5" r="5" fill="#ddff74"/>
+    <text x="17" >JavaScript</text>
+    <text x="172" text-anchor="end" fill="#d4d3e6">14.18%</text></g><g transform="translate(22 138)" font-size="14">
+    <circle cx="5" cy="-5" r="5" fill="#59d6fa"/>
+    <text x="17" >PLpgSQL</text>
+    <text x="172" text-anchor="end" fill="#d4d3e6">12.35%</text></g><g transform="translate(218 138)" font-size="14">
+    <circle cx="5" cy="-5" r="5" fill="#ff90bd"/>
+    <text x="17" >CSS</text>
+    <text x="172" text-anchor="end" fill="#d4d3e6">5.94%</text></g><g transform="translate(22 170)" font-size="14">
+    <circle cx="5" cy="-5" r="5" fill="#ffbd71"/>
+    <text x="17" >HTML</text>
+    <text x="172" text-anchor="end" fill="#d4d3e6">0.19%</text></g><text x="22" y="203" font-size="13" fill="#acaac5">By code size · public projects only</text>
+</g></svg>
