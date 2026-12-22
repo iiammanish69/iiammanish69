@@ -1,0 +1,28 @@
+<img src="assets/manish.svg" width="100%" alt="Manish Kumar • Design and development • Web apps">
+
+I build mobile-first web apps. My favorite design challenge is figuring out how little someone needs to tap before they can put their phone away.
+
+## RALLY. &nbsp; / &nbsp; Match tracking for sports clubs
+
+Between badminton games, nobody wants to fill out a form. I built [RALLY](https://rally.orbitat.in) so friends can log a score courtside and see how the standings change over a season.
+
+<a href="https://rally.orbitat.in"><img src="https://raw.githubusercontent.com/iiammanish69/Rally/f840b590cadfefc1d634a269b6c64ea61db53af8/docs/screenshots/rankings.png" width="77%" alt="RALLY team rankings with sample club data"></a> <a href="https://rally.orbitat.in"><img src="https://raw.githubusercontent.com/iiammanish69/Rally/f840b590cadfefc1d634a269b6c64ea61db53af8/docs/screenshots/mobile-record.png" width="21.5%" alt="Recording a match on a phone"></a>
+
+**[Try RALLY ↗](https://rally.orbitat.in)** &nbsp; · &nbsp; [Source code](https://github.com/iiammanish69/Rally) &nbsp; · &nbsp; [Database design](https://github.com/iiammanish69/Rally/blob/main/docs/database.md)
+
+### How it works
+
+- **On court** · Enter a final score or track a badminton game point by point.
+- **Across sports** · Choose from 50 games or define custom scoring rules.
+- **With a club** · Keep rosters and results in a shared workspace, or try the app locally without an account.
+
+### Tools I use
+
+| | |
+| :--- | :--- |
+| **Interface** | React · TypeScript · Tailwind CSS |
+| **Motion and charts** | Framer Motion · Recharts |
+| **Data** | Supabase · PostgreSQL |
+| **Development** | Vite · Node.js · Playwright |
+
+<img src="assets/activity.svg" width="100%" alt="">
