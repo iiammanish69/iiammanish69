@@ -14,8 +14,7 @@
 
 <br clear="right">
 
-<details>
-<summary><strong>Explore my tech stack</strong></summary>
+## Explore my tech stack
 
 **Interface & motion**
 
@@ -28,8 +27,6 @@
 **Development & testing**
 
 <img src="assets/stack/vite.svg" height="40" alt="Vite"> <img src="assets/stack/nodedotjs.svg" height="40" alt="Node.js"> <img src="assets/stack/playwright.svg" height="40" alt="Playwright">
-
-</details>
 
 ## GitHub activity
 
