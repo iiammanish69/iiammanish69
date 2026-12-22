@@ -16,14 +16,19 @@ Between badminton games, nobody wants to fill out a form. I built [RALLY](https:
 - **Across sports** · Choose from 50 games or define custom scoring rules.
 - **With a club** · Keep rosters and results in a shared workspace, or try the app locally without an account.
 
-### Tools I use
+## Tech stack
 
-| | |
-| :--- | :--- |
-| **Interface** | React · TypeScript · Tailwind CSS |
-| **Motion and charts** | Framer Motion · Recharts |
-| **Data** | Supabase · PostgreSQL |
-| **Development** | Vite · Node.js · Playwright |
+**Interface & motion**
+
+<img src="assets/stack/react.svg" height="40" alt="React"> <img src="assets/stack/typescript.svg" height="40" alt="TypeScript"> <img src="assets/stack/tailwindcss.svg" height="40" alt="Tailwind CSS"> <img src="assets/stack/framer.svg" height="40" alt="Framer Motion">
+
+**Data & visualization**
+
+<img src="assets/stack/supabase.svg" height="40" alt="Supabase"> <img src="assets/stack/postgresql.svg" height="40" alt="PostgreSQL"> <img src="assets/stack/recharts.svg" height="40" alt="Recharts">
+
+**Development & testing**
+
+<img src="assets/stack/vite.svg" height="40" alt="Vite"> <img src="assets/stack/nodedotjs.svg" height="40" alt="Node.js"> <img src="assets/stack/playwright.svg" height="40" alt="Playwright">
 
 ### GitHub activity
 

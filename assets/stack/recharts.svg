@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="126" height="40" viewBox="0 0 126 40" role="img">
+<title>Recharts</title>
+<rect x=".5" y=".5" width="125" height="39" rx="8" fill="#10111e" stroke="#34354a"/>
+<rect x="1" y="1" width="40" height="38" rx="7" fill="#67C6FF" opacity=".105"/>
+<g transform="translate(10 9) scale(.91667)" fill="#67C6FF"><path d="M7 7 1 12 7 17 M16 3 9 21 M17 7 23 12 17 17" fill="none" stroke="#67C6FF" stroke-width="2.2"/></g>
+<text x="51" y="25" font-family="Arial, sans-serif" font-weight="bold" font-size="14" fill="#f6f6ff">Recharts</text>
+</svg>

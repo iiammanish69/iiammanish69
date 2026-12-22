@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="165" height="40" viewBox="0 0 165 40" role="img">
+<title>Framer Motion</title>
+<rect x=".5" y=".5" width="164" height="39" rx="8" fill="#10111e" stroke="#34354a"/>
+<rect x="1" y="1" width="40" height="38" rx="7" fill="#FF83BF" opacity=".105"/>
+<g transform="translate(10 9) scale(.91667)" fill="#FF83BF"><path d="M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z"/></g>
+<text x="51" y="25" font-family="Arial, sans-serif" font-weight="bold" font-size="14" fill="#f6f6ff">Framer Motion</text>
+</svg>
