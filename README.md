@@ -2,7 +2,17 @@
 
 <img src="assets/languages-strip.svg" width="100%" alt="TypeScript, React, JavaScript, HTML5, CSS, Tailwind CSS, Node.js, PostgreSQL, Supabase, Vite, Git and GitHub">
 
-I build mobile-first web apps with React and TypeScript. I like fast interfaces, clear data visualizations, and small animations that make the next step obvious.
+## About me
+
+<img align="right" width="38%" src="assets/coding.gif" alt="A developer in lime headphones coding by a moonlit window">
+
+**Hi, I’m Manish.** I build mobile-first web apps with React and TypeScript. I like taking a task that usually needs a spreadsheet and making it work in a few taps.
+
+**On the court** · I’m interested in what happens between games. Can you log a score, check the standings, and get back to playing before the next serve?
+
+**In the edit** · I experiment with kinetic typography, motion graphics, and video editing with code.
+
+<br clear="right">
 
 <details>
 <summary><strong>Explore my tech stack</strong></summary>
@@ -25,9 +35,10 @@ I build mobile-first web apps with React and TypeScript. I like fast interfaces,
 
 <img src="https://komarev.com/ghpvc/?username=iiammanish69&amp;label=Profile%20views&amp;color=6952bd&amp;style=for-the-badge" height="28" alt="Profile views since counter setup"> <a href="https://github.com/iiammanish69?tab=followers"><img src="https://raw.githubusercontent.com/iiammanish69/iiammanish69/refs/heads/main/assets/followers.svg" height="28" alt="GitHub followers"></a>
 
-<img src="https://raw.githubusercontent.com/iiammanish69/iiammanish69/refs/heads/main/assets/stats.svg" width="412" alt="GitHub stats including commits and active days over the past year, public repositories and stars"> <img src="https://raw.githubusercontent.com/iiammanish69/iiammanish69/refs/heads/main/assets/languages.svg" width="412" alt="Most used languages by bytes across original public projects, excluding this profile">
-
-<sub>Language percentages reflect code size across my public projects. Forks and this profile are excluded.</sub>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/iiammanish69/iiammanish69/refs/heads/main/assets/languages.svg" width="412" alt="Most used languages by bytes across original public projects, excluding this profile"><br>
+  <sub>Language percentages reflect code size across my public projects. Forks and this profile are excluded.</sub>
+</p>
 
 <img src="https://raw.githubusercontent.com/iiammanish69/iiammanish69/refs/heads/main/assets/activity.svg" width="100%" alt="Past year of GitHub contributions with an animated snake, current and best streaks, and top public project languages">
 
