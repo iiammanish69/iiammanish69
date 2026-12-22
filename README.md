@@ -32,6 +32,8 @@ Between badminton games, nobody wants to fill out a form. I built [RALLY](https:
 
 ## GitHub activity
 
+<img src="https://komarev.com/ghpvc/?username=iiammanish69&amp;label=Profile%20views&amp;color=6952bd&amp;style=for-the-badge" height="28" alt="Profile views since counter setup"> <a href="https://github.com/iiammanish69?tab=followers"><img src="https://raw.githubusercontent.com/iiammanish69/iiammanish69/refs/heads/main/assets/followers.svg" height="28" alt="GitHub followers"></a>
+
 <img src="https://raw.githubusercontent.com/iiammanish69/iiammanish69/refs/heads/main/assets/stats.svg" width="412" alt="GitHub stats including commits and active days over the past year, public repositories and stars"> <img src="https://raw.githubusercontent.com/iiammanish69/iiammanish69/refs/heads/main/assets/languages.svg" width="412" alt="Most used languages by bytes across original public projects, excluding this profile">
 
 <sub>Language percentages reflect code size across my public projects. Forks and this profile are excluded.</sub>
