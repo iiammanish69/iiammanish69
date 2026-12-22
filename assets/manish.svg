@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="374" viewBox="0 0 1200 374" role="img" aria-labelledby="title">
+<title id="title">Manish Kumar — Design and development</title>
+<defs>
+  <radialGradient id="sky" cx="85%" cy="45%" r="66%">
+    <stop stop-color="#242544"/><stop offset="1" stop-color="#0c0d15"/>
+  </radialGradient>
+  <linearGradient id="line" x1="0" y1="1" x2="1" y2="0">
+    <stop stop-color="#5556aa"/><stop offset=".52" stop-color="#b8aeff"/><stop offset="1" stop-color="#6761ed"/>
+  </linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#b7b6fa" opacity=".22"/></pattern>
+  <style>
+    .meta {font: bold 17px 'Courier New',monospace; letter-spacing:2px}
+    @media (prefers-reduced-motion:no-preference) {
+      #spin {transform-origin: 946px 188px; animation: turn 38s linear infinite}
+      @keyframes turn {to {transform:rotate(360deg)}}
+    }
+  </style>
+</defs>
+<rect width="1200" height="374" rx="19" fill="url(#sky)"/>
+<rect x="600" width="600" height="374" fill="url(#grid)"/>
+<g id="spin">
+  <g fill="none" stroke="url(#line)" stroke-width="1.7">
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(0 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(10 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(20 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(30 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(40 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(50 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(60 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(70 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(80 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(90 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(100 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(110 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(120 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(130 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(140 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(150 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(160 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(170 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(180 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(190 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(200 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(210 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(220 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(230 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(240 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(250 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(260 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(270 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(280 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(290 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(300 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(310 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(320 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(330 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(340 946 188)"/>
+    <ellipse cx="1009" cy="188" rx="178" ry="82" transform="rotate(350 946 188)"/>
+  </g>
+  <circle cx="946" cy="188" r="158" stroke="#e0ff84" opacity=".65" fill="none" stroke-dasharray="2 6"/>
+  <circle cx="1072.4" cy="93.2" r="13" fill="#ddff74" stroke="#101021" stroke-width="4"/>
+</g>
+<path fill="#ddff74" d="M946 159 Q948 186 975 188 Q948 190 946 217 Q944 190 917 188 Q944 186 946 159"/>
+<path d="M60 85V55L74 73L88 55V85 M100 51V85 M120 52L103 68L121 84" fill="none" stroke="#ddff74" stroke-width="6"/>
+<text x="146" y="75" class="meta" fill="#c6c5db">@iiammanish69</text>
+<text x="53" y="213" font-family="Arial, sans-serif" font-size="89" textLength="576" lengthAdjust="spacingAndGlyphs" font-weight="700" letter-spacing="-5" fill="#f7f6ff">Manish Kumar<tspan fill="#ddff74">.</tspan></text>
+<text x="60" y="304" class="meta" fill="#ddff74">DESIGN <tspan fill="#8d89bd"> / </tspan> DEVELOPMENT <tspan fill="#8d89bd"> / </tspan> WEB APPS</text>
+</svg>
