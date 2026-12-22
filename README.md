@@ -25,4 +25,6 @@ Between badminton games, nobody wants to fill out a form. I built [RALLY](https:
 | **Data** | Supabase · PostgreSQL |
 | **Development** | Vite · Node.js · Playwright |
 
-<img src="assets/activity.svg" width="100%" alt="">
+### GitHub activity
+
+<img src="assets/activity.svg?v=2" width="100%" alt="Past year of GitHub contributions with an animated snake, current and best streaks, and top public project languages">
