@@ -22,3 +22,38 @@ export function gameWinner(a, b) {
   if (high < target) return null
   return a > b ? 'A' : 'B'
 }
+
+/**
+ * Determine the winner of a best-of-three match from chronological [A, B]
+ * scores. Keep the same team order even when players switch ends.
+ * Returns 'A', 'B', or null for an empty or ongoing match.
+ * Only the last game can be unfinished. No game may follow a second win.
+ * Throws TypeError for malformed arrays and RangeError for invalid play.
+ *
+ *   matchWinner([[21, 18], [20, 21]])           // null
+ *   matchWinner([[21, 18], [20, 22], [29, 30]]) // 'B'
+ */
+export function matchWinner(games) {
+  if (!Array.isArray(games)) throw new TypeError('Expected an array of games')
+
+  const wins = { A: 0, B: 0 }
+  for (const [index, score] of games.entries()) {
+    if (!Array.isArray(score) || score.length !== 2) {
+      throw new TypeError('Each game requires a pair of scores')
+    }
+
+    const winner = gameWinner(score[0], score[1])
+    const last = index === games.length - 1
+    if (winner === null) {
+      if (!last) throw new RangeError('A new game cannot follow an unfinished game')
+      return null
+    }
+
+    wins[winner]++
+    if (wins[winner] === 2) {
+      if (!last) throw new RangeError('Match already ended after two wins')
+      return winner
+    }
+  }
+  return null
+}

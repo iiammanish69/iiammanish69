@@ -1,7 +1,7 @@
 // Run with node --test examples/badminton.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { gameWinner } from './badminton.mjs'
+import { gameWinner, matchWinner } from './badminton.mjs'
 
 test('ordinary play, deuce, and sudden death', () => {
   for (const [a, b] of [[0, 0], [20, 0], [20, 20], [21, 20], [28, 29], [29, 29]]) {
@@ -43,5 +43,40 @@ test('check all 961 pairs against reachable scores from rally-by-rally play', ()
       if (states.has(key)) assert.equal(gameWinner(a, b), states.get(key), key)
       else assert.throws(() => gameWinner(a, b), RangeError, key)
     }
+  }
+})
+
+test('an empty, split, or live match has no winner', () => {
+  assert.equal(matchWinner([]), null)
+  assert.equal(matchWinner([[0, 0]]), null)
+  assert.equal(matchWinner([[21, 18]]), null)
+  assert.equal(matchWinner([[21, 18], [20, 21]]), null)
+  assert.equal(matchWinner([[21, 18], [20, 22]]), null)
+  assert.equal(matchWinner([[21, 18], [20, 22], [29, 29]]), null)
+})
+
+test('both sides can win in straight games or in a decider', () => {
+  const a = [21, 18]
+  const b = [20, 22]
+  assert.equal(matchWinner([a, a]), 'A')
+  assert.equal(matchWinner([b, b]), 'B')
+  assert.equal(matchWinner([a, b, [29, 30]]), 'B')
+  assert.equal(matchWinner([b, a, [30, 28]]), 'A')
+})
+
+test('reject impossible game histories and scores', () => {
+  const a = [21, 12]
+  const b = [15, 21]
+  for (const games of [
+    [[20, 20], a], [a, [21, 20], b], [a, a, [0, 0]],
+    [b, b, a], [a, b, a, b], [a, [30, 27]], [[21, '9']]
+  ]) {
+    assert.throws(() => matchWinner(games), RangeError)
+  }
+})
+
+test('require a list of score pairs', () => {
+  for (const games of [null, '21-18', [21, 18], [null], [[21]], [[21, 18, 0]]]) {
+    assert.throws(() => matchWinner(games), TypeError)
   }
 })
