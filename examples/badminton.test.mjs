@@ -1,7 +1,7 @@
 // Run with node --test examples/badminton.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { gameWinner, matchWinner } from './badminton.mjs'
+import { gameWinner, matchWinner, recordRally } from './badminton.mjs'
 
 test('ordinary play, deuce, and sudden death', () => {
   for (const [a, b] of [[0, 0], [20, 0], [20, 20], [21, 20], [28, 29], [29, 29]]) {
@@ -79,4 +79,48 @@ test('require a list of score pairs', () => {
   for (const games of [null, '21-18', [21, 18], [null], [[21]], [[21, 18, 0]]]) {
     assert.throws(() => matchWinner(games), TypeError)
   }
+})
+
+test('record rallies from an empty scoreboard through a straight-games win', () => {
+  let games = []
+  for (let i = 0; i < 21; i++) games = recordRally(games, 'B')
+  assert.deepEqual(games, [[0, 21]])
+  games = recordRally(games, 'A')
+  assert.deepEqual(games, [[0, 21], [1, 0]])
+  for (let i = 0; i < 21; i++) games = recordRally(games, 'B')
+  assert.equal(matchWinner(games), 'B')
+  assert.throws(() => recordRally(games, 'A'), RangeError)
+})
+
+test('deuce stays live and either side can win a deciding game at 29-all', () => {
+  const deuce = [[21, 19], [18, 21], [20, 20]]
+  const lead = recordRally(deuce, 'A')
+  assert.equal(matchWinner(lead), null)
+  assert.equal(matchWinner(recordRally(lead, 'A')), 'A')
+  assert.deepEqual(recordRally(lead, 'B').at(-1), [21, 21])
+
+  const tied = [[21, 19], [18, 21], [29, 29]]
+  for (const side of ['A', 'B']) {
+    const final = recordRally(tied, side)
+    assert.equal(matchWinner(final), side)
+    assert.throws(() => recordRally(final, side), RangeError)
+  }
+})
+
+test('undo snapshots remain independent even if later scores are edited', () => {
+  const before = [[21, 18], [4, 6]]
+  const after = recordRally(before, 'B')
+  assert.deepEqual(after, [[21, 18], [4, 7]])
+  after[0][1] = 17
+  after[1][1] = 5
+  assert.deepEqual(before, [[21, 18], [4, 6]])
+})
+
+test('reject unknown rally winners and inconsistent histories', () => {
+  for (const side of ['a', 'C', 0, null, undefined]) {
+    assert.throws(() => recordRally([], side), TypeError)
+  }
+  assert.throws(() => recordRally([[20, 20], [0, 0]], 'A'), RangeError)
+  assert.throws(() => recordRally([[30, 27]], 'B'), RangeError)
+  assert.throws(() => recordRally([[1]], 'B'), TypeError)
 })

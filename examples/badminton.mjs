@@ -57,3 +57,26 @@ export function matchWinner(games) {
   }
   return null
 }
+
+/**
+ * Record one rally for 'A' or 'B' in a best-of-three match.
+ * Start with [] and keep the previous array for undo. No input is mutated.
+ * The first rally after a completed game starts the next game automatically.
+ * Validates the history with matchWinner. An unknown side throws TypeError,
+ * and a rally after match point has been won throws RangeError.
+ *
+ *   const before = [[21, 19], [20, 20]]
+ *   const after = recordRally(before, 'B') // [[21, 19], [20, 21]]
+ */
+export function recordRally(games, side) {
+  if (side !== 'A' && side !== 'B') throw new TypeError('Expected side A or B')
+  if (matchWinner(games) !== null) throw new RangeError('Match already ended')
+
+  const next = games.map(([a, b]) => [a, b])
+  if (!next.length || gameWinner(...next.at(-1)) !== null) {
+    next.push([0, 0])
+  }
+  const current = next.at(-1)
+  current[side === 'A' ? 0 : 1]++
+  return next
+}
