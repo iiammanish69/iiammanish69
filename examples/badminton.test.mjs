@@ -1,7 +1,7 @@
 // Run with node --test examples/badminton.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { gameWinner, matchWinner, recordRally } from './badminton.mjs'
+import { gameWinner, matchWinner, recordRally, pointChances } from './badminton.mjs'
 
 test('ordinary play, deuce, and sudden death', () => {
   for (const [a, b] of [[0, 0], [20, 0], [20, 20], [21, 20], [28, 29], [29, 29]]) {
@@ -123,4 +123,38 @@ test('reject unknown rally winners and inconsistent histories', () => {
   assert.throws(() => recordRally([[20, 20], [0, 0]], 'A'), RangeError)
   assert.throws(() => recordRally([[30, 27]], 'B'), RangeError)
   assert.throws(() => recordRally([[1]], 'B'), TypeError)
+})
+
+test('game point disappears at deuce and can switch sides', () => {
+  const score = [[20, 19]]
+  assert.deepEqual(pointChances(score), { A: 'game', B: null })
+  const deuce = recordRally(score, 'B')
+  assert.deepEqual(pointChances(deuce), { A: null, B: null })
+  assert.deepEqual(pointChances(recordRally(deuce, 'B')), { A: null, B: 'game' })
+})
+
+test('at 29-all each side can have a different stake in the next rally', () => {
+  const a = Object.freeze([21, 16])
+  const b = Object.freeze([17, 21])
+  const tied = Object.freeze([29, 29])
+  assert.deepEqual(pointChances([tied]), { A: 'game', B: 'game' })
+  assert.deepEqual(pointChances(Object.freeze([a, tied])), { A: 'match', B: 'game' })
+  assert.deepEqual(pointChances([b, tied]), { A: 'game', B: 'match' })
+  assert.deepEqual(pointChances([a, b, tied]), { A: 'match', B: 'match' })
+})
+
+test('clear match point after victory and show no alerts between games', () => {
+  const none = { A: null, B: null }
+  assert.deepEqual(pointChances([]), none)
+  assert.deepEqual(pointChances([[21, 19]]), none)
+  const live = [[18, 21], [27, 28]]
+  assert.deepEqual(pointChances(live), { A: null, B: 'match' })
+  assert.deepEqual(pointChances(recordRally(live, 'B')), none)
+})
+
+test('validate the full score history before reporting point chances', () => {
+  assert.throws(() => pointChances(null), TypeError)
+  assert.throws(() => pointChances([[20]]), TypeError)
+  assert.throws(() => pointChances([[20, 20], [29, 29]]), RangeError)
+  assert.throws(() => pointChances([[21, 0], [21, 0], [0, 0]]), RangeError)
 })

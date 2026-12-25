@@ -80,3 +80,27 @@ export function recordRally(games, side) {
   current[side === 'A' ? 0 : 1]++
   return next
 }
+
+/**
+ * Label the next rally for each side on a live scoreboard. A value of
+ * 'match' takes precedence over 'game'. Null means neither is at stake
+ * for that side. Both sides can have a chance at 29-all.
+ *
+ * Pass chronological [A, B] pairs as for matchWinner. Invalid histories
+ * throw the same errors. Empty and completed matches have no chances.
+ *
+ *   pointChances([[20, 19]])           // { A: 'game', B: null }
+ *   pointChances([[21, 16], [29, 29]]) // { A: 'match', B: 'game' }
+ */
+export function pointChances(games) {
+  const chances = { A: null, B: null }
+  if (matchWinner(games) !== null || games.length === 0) return chances
+
+  // Simulate both outcomes with the existing rules, keeping the score intact.
+  for (const side of ['A', 'B']) {
+    const next = recordRally(games, side)
+    if (matchWinner(next) === side) chances[side] = 'match'
+    else if (gameWinner(...next.at(-1)) === side) chances[side] = 'game'
+  }
+  return chances
+}
