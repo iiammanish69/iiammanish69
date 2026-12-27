@@ -51,3 +51,35 @@ test('reject malformed logs, incomplete entries and unknown sides', () => {
     assert.throws(() => scoreCaptions(rallies, 10), TypeError)
   }
 })
+
+test('trim a highlight without losing the opening score or source timing', () => {
+  const rallies = [[1200, 'B'], [3500, 'A'], [4500, 'B']]
+  assert.equal(scoreCaptions(rallies, 5000, { startMs: 2000, endMs: 4000 }), `WEBVTT
+
+00:00:00.000 --> 00:00:01.500
+Game 1 | A 0–1 B
+
+00:00:01.500 --> 00:00:02.000
+Game 1 | A 1–1 B
+`)
+})
+
+test('include a rally at the cut-in and exclude one at the cut-out', () => {
+  const rallies = [[100, 'A'], [200, 'B']]
+  assert.equal(scoreCaptions(rallies, 300, { startMs: 100, endMs: 200 }),
+    'WEBVTT\n\n00:00:00.000 --> 00:00:00.100\nGame 1 | A 1–0 B\n')
+  assert.equal(scoreCaptions(rallies, 300, { endMs: 100 }), scoreCaptions([], 100))
+})
+
+test('a clip starting after the last rally holds the match result', () => {
+  const rallies = Array.from({ length: 42 }, (_, i) => [i * 1000, 'B'])
+  assert.equal(scoreCaptions(rallies, 45000, { startMs: 42500 }),
+    'WEBVTT\n\n00:00:00.000 --> 00:00:02.500\nGame 2 | A 0–21 B | B wins match\n')
+})
+
+test('reject invalid highlight ranges and validate rallies beyond the cut', () => {
+  for (const [startMs, endMs] of [[-1, 9], [2, 2], [6, 3], [0, 11], [0.5, 2], [0, '5']]) {
+    assert.throws(() => scoreCaptions([], 10, { startMs, endMs }), RangeError)
+  }
+  assert.throws(() => scoreCaptions([[8, 'C']], 10, { endMs: 5 }), TypeError)
+})

@@ -27,20 +27,38 @@ function scoreLabel(games) {
  *   const vtt = scoreCaptions([[1200, 'B'], [3500, 'A']], 5000)
  *   // Save vtt as a UTF-8 .vtt file or use a Blob with type 'text/vtt'.
  *
- * Throws TypeError for malformed entries or sides and RangeError for invalid
- * times, nonpositive duration, or rallies after a match has ended.
+ * For a highlight, keep the full rally log and original video duration.
+ * The optional range [startMs, endMs) defaults to the entire video. Earlier
+ * rallies determine the opening score. A rally at the start counts immediately,
+ * one at the end is excluded, and caption times are relative to the clip.
+ *
+ *   scoreCaptions([[1200, 'B'], [3500, 'A']], 5000, { startMs: 2000, endMs: 4000 })
+ *   // Opens at 0–1 and changes to 1–1 after 1.5 seconds.
+ *
+ * The full log is validated even outside the clip. Throws TypeError for
+ * malformed entries or sides and RangeError for invalid times, empty or
+ * out-of-bounds ranges, nonpositive duration, or play after match end.
  */
-export function scoreCaptions(rallies, durationMs) {
+export function scoreCaptions(rallies, durationMs, { startMs = 0, endMs = durationMs } = {}) {
   if (!Array.isArray(rallies)) throw new TypeError('Expected a list of rallies')
   if (!Number.isSafeInteger(durationMs) || durationMs <= 0) {
     throw new RangeError('Duration must be a positive integer in milliseconds')
+  }
+
+  if (!Number.isSafeInteger(startMs) || !Number.isSafeInteger(endMs) ||
+      startMs < 0 || startMs >= endMs || endMs > durationMs) {
+    throw new RangeError('Expected a nonempty clip within the video in whole milliseconds')
   }
 
   let games = []
   let start = 0
   const cues = ['WEBVTT']
   function appendCue(end) {
-    cues.push(`${timestamp(start)} --> ${timestamp(end)}\n${scoreLabel(games)}`)
+    // Intersect each score interval with the clip before shifting its origin.
+    const from = Math.max(start, startMs)
+    const to = Math.min(end, endMs)
+    if (from >= to) return
+    cues.push(`${timestamp(from - startMs)} --> ${timestamp(to - startMs)}\n${scoreLabel(games)}`)
   }
 
   for (const entry of rallies) {
@@ -52,7 +70,7 @@ export function scoreCaptions(rallies, durationMs) {
         (games.length > 0 && time <= start)) {
       throw new RangeError('Rally times must increase within the video')
     }
-    if (time > start) appendCue(time)
+    appendCue(time)
     games = recordRally(games, side)
     start = time
   }
