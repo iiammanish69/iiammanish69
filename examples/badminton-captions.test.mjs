@@ -83,3 +83,30 @@ test('reject invalid highlight ranges and validate rallies beyond the cut', () =
   }
   assert.throws(() => scoreCaptions([[8, 'C']], 10, { endMs: 5 }), TypeError)
 })
+
+test('SRT numbers only visible cues and preserves the score at the cut', () => {
+  const rallies = [[0, 'A'], [500, 'B'], [1200, 'B'], [1550, 'A'], [1800, 'B']]
+  const options = { format: 'srt', startMs: 1200, endMs: 1800 }
+  assert.equal(scoreCaptions(rallies, 2000, options), `1
+00:00:00,000 --> 00:00:00,350
+Game 1 | A 1–2 B
+
+2
+00:00:00,350 --> 00:00:00,600
+Game 1 | A 2–2 B
+
+`)
+})
+
+test('SRT handles an empty log and millisecond precision across an hour', () => {
+  assert.equal(scoreCaptions([], 3600001, { format: 'srt' }),
+    '1\n00:00:00,000 --> 01:00:00,001\nGame 1 | A 0–0 B\n\n')
+})
+
+test('explicit WebVTT matches the default and unsupported formats fail', () => {
+  const rallies = [[0, 'B']]
+  assert.equal(scoreCaptions(rallies, 100, { format: 'vtt' }), scoreCaptions(rallies, 100))
+  for (const format of ['ass', '', null, 1]) {
+    assert.throws(() => scoreCaptions(rallies, 100, { format }), RangeError)
+  }
+})
