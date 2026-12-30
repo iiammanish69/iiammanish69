@@ -1,6 +1,7 @@
 // Run with node --test examples/*.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { highlightRanges } from './highlight-ranges.mjs'
 import { scoreCaptions } from './badminton-captions.mjs'
 
 test('score changes exactly at each rally and stays until the clip ends', () => {
@@ -109,4 +110,52 @@ test('explicit WebVTT matches the default and unsupported formats fail', () => {
   for (const format of ['ass', '', null, 1]) {
     assert.throws(() => scoreCaptions(rallies, 100, { format }), RangeError)
   }
+})
+
+test('join highlights without time gaps and count rallies in the removed footage', () => {
+  const cuts = highlightRanges([100, 900], 1000, { beforeMs: 100, afterMs: 100 })
+  const rallies = [[100, 'B'], [200, 'A'], [500, 'A'], [800, 'B'], [950, 'A']]
+  assert.equal(scoreCaptions(rallies, 1000, { cuts, format: 'srt' }), `1
+00:00:00,000 --> 00:00:00,100
+Game 1 | A 0–0 B
+
+2
+00:00:00,100 --> 00:00:00,200
+Game 1 | A 0–1 B
+
+3
+00:00:00,200 --> 00:00:00,350
+Game 1 | A 2–2 B
+
+4
+00:00:00,350 --> 00:00:00,400
+Game 1 | A 3–2 B
+
+`)
+})
+
+test('a single score spans multiple cuts and touching cuts share a boundary', () => {
+  const cuts = [{ startMs: 5, endMs: 10 }, { startMs: 20, endMs: 25 }, { startMs: 25, endMs: 35 }]
+  assert.equal(scoreCaptions([[0, 'A'], [25, 'B']], 40, { cuts }), `WEBVTT
+
+00:00:00.000 --> 00:00:00.005
+Game 1 | A 1–0 B
+
+00:00:00.005 --> 00:00:00.010
+Game 1 | A 1–0 B
+
+00:00:00.010 --> 00:00:00.020
+Game 1 | A 1–1 B
+`)
+  assert.throws(() => scoreCaptions([[38, 'X']], 40, { cuts }), TypeError)
+})
+
+test('reject ambiguous, empty, unsorted, overlapping and out-of-bounds cuts', () => {
+  const a = { startMs: 0, endMs: 10 }
+  const b = { startMs: 9, endMs: 16 }
+  for (const cuts of [[], [a, b], [b, a], [null], [a, { startMs: 11, endMs: 21 }]]) {
+    assert.throws(() => scoreCaptions([], 20, { cuts }), RangeError)
+  }
+  assert.throws(() => scoreCaptions([], 20, { cuts: a }), TypeError)
+  assert.throws(() => scoreCaptions([], 20, { cuts: [a], startMs: 0 }), TypeError)
 })

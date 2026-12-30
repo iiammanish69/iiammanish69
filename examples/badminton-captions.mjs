@@ -42,12 +42,20 @@ function scoreLabel(games) {
  *   scoreCaptions([[1200, 'B'], [3500, 'A']], 5000, { startMs: 2000, endMs: 4000 })
  *   // Opens at 0–1 and changes to 1–1 after 1.5 seconds.
  *
+ * For a reel with straight cuts, pass the nonempty result of highlightRanges
+ * instead of startMs/endMs. Cuts must be chronological and cannot overlap.
+ * Scores include skipped rallies, but timestamps count only retained footage.
+ *
+ *   const cuts = [{ startMs: 0, endMs: 500 }, { startMs: 3000, endMs: 5000 }]
+ *   scoreCaptions([[1200, 'B']], 5000, { cuts, format: 'srt' })
+ *   // The score jumps to 0–1 at 500 ms in the joined video.
+ *
  * The full log is validated even outside the clip. Throws TypeError for
  * malformed entries or sides and RangeError for invalid times, empty or
  * out-of-bounds ranges, nonpositive duration, or play after match end.
  */
 export function scoreCaptions(rallies, durationMs, options = {}) {
-  const { startMs = 0, endMs = durationMs, format = 'vtt' } = options
+  const { startMs = 0, endMs = durationMs, format = 'vtt', cuts } = options
   if (format !== 'vtt' && format !== 'srt') {
     throw new RangeError("Expected format 'vtt' or 'srt'")
   }
@@ -56,22 +64,44 @@ export function scoreCaptions(rallies, durationMs, options = {}) {
     throw new RangeError('Duration must be a positive integer in milliseconds')
   }
 
-  if (!Number.isSafeInteger(startMs) || !Number.isSafeInteger(endMs) ||
-      startMs < 0 || startMs >= endMs || endMs > durationMs) {
-    throw new RangeError('Expected a nonempty clip within the video in whole milliseconds')
+  if (cuts !== undefined && (options.startMs !== undefined || options.endMs !== undefined)) {
+    throw new TypeError('Use cuts or a single clip range, not both')
+  }
+  const clips = cuts === undefined ? [{ startMs, endMs }] : cuts
+  if (!Array.isArray(clips)) throw new TypeError('Expected an array of cuts')
+  if (!clips.length) throw new RangeError('Expected at least one cut')
+  let previousEnd = 0
+  for (const clip of clips) {
+    if (!Number.isSafeInteger(clip?.startMs) || !Number.isSafeInteger(clip?.endMs) ||
+        clip.startMs < previousEnd || clip.startMs >= clip.endMs || clip.endMs > durationMs) {
+      throw new RangeError('Expected ordered, non-overlapping cuts within the video in whole milliseconds')
+    }
+    previousEnd = clip.endMs
   }
 
   let games = []
   let start = 0
+  let cutIndex = 0
+  let offset = 0
   const cues = []
-  function appendCue(end) {
-    // Intersect each score interval with the clip before shifting its origin.
-    const from = Math.max(start, startMs)
-    const to = Math.min(end, endMs)
-    if (from >= to) return
-    const index = format === 'srt' ? `${cues.length + 1}\n` : ''
-    const timing = `${timestamp(from - startMs, format)} --> ${timestamp(to - startMs, format)}`
-    cues.push(`${index}${timing}\n${scoreLabel(games)}`)
+  function appendCues(end) {
+    // One score can span multiple cuts, and one cut can span multiple scores.
+    while (cutIndex < clips.length) {
+      const clip = clips[cutIndex]
+      if (clip.startMs >= end) break
+      const from = Math.max(start, clip.startMs)
+      const to = Math.min(end, clip.endMs)
+      if (from < to) {
+        const index = format === 'srt' ? `${cues.length + 1}\n` : ''
+        const begin = offset + (from - clip.startMs)
+        const finish = offset + (to - clip.startMs)
+        const timing = `${timestamp(begin, format)} --> ${timestamp(finish, format)}`
+        cues.push(`${index}${timing}\n${scoreLabel(games)}`)
+      }
+      if (clip.endMs > end) break
+      offset += clip.endMs - clip.startMs
+      cutIndex++
+    }
   }
 
   for (const entry of rallies) {
@@ -83,11 +113,11 @@ export function scoreCaptions(rallies, durationMs, options = {}) {
         (games.length > 0 && time <= start)) {
       throw new RangeError('Rally times must increase within the video')
     }
-    appendCue(time)
+    appendCues(time)
     games = recordRally(games, side)
     start = time
   }
-  appendCue(durationMs)
+  appendCues(durationMs)
   const body = cues.join('\n\n')
   return format === 'srt' ? body + '\n\n' : 'WEBVTT\n\n' + body + '\n'
 }
